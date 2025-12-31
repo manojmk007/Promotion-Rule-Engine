@@ -1,0 +1,54 @@
+version: 1
+rules:
+  - name: "High Spender Offer"
+    priority: 100
+    conditions:
+      - field: "spend_tier"
+        operator: "eq"
+        value: "platinum"
+      - field: "days_since_last_purchase"
+        operator: "gt"
+        value: 7
+    promotion:
+      id: "promo_1001"
+      name: "Exclusive Platinum Bundle"
+      discount: 30
+    metadata:
+      campaign: "platinum_retention"
+      weight: 0.8
+
+  - name: "New Player Welcome"
+    priority: 90
+    conditions:
+      - field: "player_level"
+        operator: "lt"
+        value: 5
+      - field: "days_since_signup"
+        operator: "lt"
+        value: 3
+    promotion:
+      id: "promo_1002"
+      name: "Welcome Bundle"
+      discount: 50
+
+  - name: "Inactive Player Comeback"
+    priority: 80
+    conditions:
+      - field: "days_since_login"
+        operator: "gt"
+        value: 30
+    promotion:
+      id: "promo_1003"
+      name: "Comeback Special"
+      discount: 25
+
+  - name: "Country Specific Offer"
+    priority: 70
+    conditions:
+      - field: "country"
+        operator: "in"
+        value: ["US", "CA", "GB"]
+    promotion:
+      id: "promo_1004"
+      name: "Regional Special"
+      discount: 15
